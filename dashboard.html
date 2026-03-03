@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EduStream Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .sidebar {
+            width: 280px;
+            height: calc(100vh - 40px);
+            margin: 20px;
+            padding: 30px;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .main-content {
+            margin-left: 320px;
+            padding: 20px;
+            padding-right: 40px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(79, 70, 229, 0.15);
+            color: white;
+        }
+
+        .stat-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar glass-card">
+        <div
+            style="font-family: 'Outfit'; font-size: 20px; font-weight: 700; color: var(--primary-light); margin-bottom: 40px;">
+            EDU<span style="color: white;">STREAM</span>
+        </div>
+
+        <div class="nav-item active" data-tab="overview">
+            <span>🏠</span> Overview
+        </div>
+        <div class="nav-item" data-tab="attendance">
+            <span>✅</span> Attendance
+        </div>
+        <div class="nav-item" data-tab="students">
+            <span>🎓</span> Students
+        </div>
+        <div class="nav-item" data-tab="results">
+            <span>📊</span> Results
+        </div>
+        <div class="nav-item" data-tab="timetable">
+            <span>📅</span> Timetable
+        </div>
+        <div class="nav-item" data-tab="fees">
+            <span>💰</span> Fees
+        </div>
+
+        <div style="margin-top: auto;">
+            <a href="index.html" class="nav-item">
+                <span>🚪</span> Logout
+            </a>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <header style="margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 2.5rem;">Welcome, Administrator</h1>
+                    <p style="color: var(--text-muted);">Here's what's happening in your school today.</p>
+                </div>
+                <div class="glass-card" style="padding: 10px 20px; display: flex; align-items: center; gap: 10px;">
+                    <span
+                        style="width: 10px; height: 10px; background: var(--secondary-color); border-radius: 50%;"></span>
+                    School System Online
+                </div>
+            </header>
+
+            <div class="grid-2" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 40px;">
+                <div class="glass-card stat-card">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Total Students</span>
+                    <h2 style="font-size: 2rem;">1,240</h2>
+                    <span style="color: var(--secondary-color); font-size: 0.8rem;">↑ 12% from last month</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Attendance Rate</span>
+                    <h2 style="font-size: 2rem;">94.2%</h2>
+                    <span style="color: var(--secondary-color); font-size: 0.8rem;">Stable</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Average Grade</span>
+                    <h2 style="font-size: 2rem;">B+</h2>
+                    <span style="color: var(--accent-color); font-size: 0.8rem;">Improving</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Total Teachers</span>
+                    <h2 style="font-size: 2rem;">86</h2>
+                    <span style="color: var(--text-muted); font-size: 0.8rem;">Active</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="glass-card" style="padding: 30px;">
+                    <h3 style="margin-bottom: 20px;">Recent Activity</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-glass);">
+                            <p style="font-size: 0.9rem;">Final results uploaded for Grade 10-A</p>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">2 hours ago</span>
+                        </div>
+                        <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-glass);">
+                            <p style="font-size: 0.9rem;">New teacher registration: Ms. Sarah Khan</p>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">5 hours ago</span>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.9rem;">Emergency alert: Heavy Rain expected tomorrow</p>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Yesterday</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card" style="padding: 30px;">
+                    <h3 style="margin-bottom: 20px;">Top Performers</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align: left; color: var(--text-muted); font-size: 0.9rem;">
+                                <th style="padding: 10px;">Name</th>
+                                <th style="padding: 10px;">Class</th>
+                                <th style="padding: 10px;">GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 10px;">Ahmed Raza</td>
+                                <td style="padding: 10px;">12-C</td>
+                                <td style="padding: 10px; color: var(--secondary-color);">3.95</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Fatima Sheikh</td>
+                                <td style="padding: 10px;">11-A</td>
+                                <td style="padding: 10px; color: var(--secondary-color);">3.92</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Zainab Ali</td>
+                                <td style="padding: 10px;">10-B</td>
+                                <td style="padding: 10px; color: var(--secondary-color);">3.88</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Tab Placeholder -->
+        <div id="attendance" class="tab-content">
+            <h1>Attendance Management</h1>
+            <p style="color: var(--text-muted);">Loading...</p>
+        </div>
+
+        <!-- Students Tab Placeholder -->
+        <div id="students" class="tab-content">
+            <h1>Student Management</h1>
+            <p style="color: var(--text-muted);">Loading...</p>
+        </div>
+
+        <!-- Results Tab Placeholder -->
+        <div id="results" class="tab-content">
+            <h1>Results Management</h1>
+            <p style="color: var(--text-muted);">Loading...</p>
+        </div>
+
+        <!-- Timetable Tab Placeholder -->
+        <div id="timetable" class="tab-content">
+            <h1>Timetable Scheduler</h1>
+            <p style="color: var(--text-muted);">Loading...</p>
+        </div>
+
+        <!-- Fees Tab Placeholder -->
+        <div id="fees" class="tab-content">
+            <h1>Fee Management</h1>
+            <p style="color: var(--text-muted);">Loading...</p>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
